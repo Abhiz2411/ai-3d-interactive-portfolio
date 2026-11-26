@@ -2,6 +2,22 @@
   "name": "3dfolio",
   "private": true,
   "version": "0.0.0",
+  "description": "3D interactive developer portfolio built with React, Vite, Three.js, Spline and GSAP, with a RAG AI chatbot",
+  "homepage": "https://abhijitzende.com",
+  "keywords": [
+    "3d-portfolio",
+    "portfolio-website",
+    "react",
+    "threejs",
+    "spline",
+    "gsap",
+    "rag-chatbot"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Abhiz2411/ai-3d-interactive-portfolio.git"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

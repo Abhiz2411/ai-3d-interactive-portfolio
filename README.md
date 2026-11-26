@@ -1,230 +1,174 @@
-# 🚀 3D Portfolio Website
+[![Abhijit Zende, Lead AI Engineer: 3D interactive portfolio website](public/og-image.jpg)](https://abhijitzende.com)
 
-Welcome to my immersive 3D portfolio website! This project showcases my skills, projects, and creativity through stunning 3D animations, interactive elements, and smooth motion design. Experience a cosmic journey through space-themed design with cutting-edge web technologies.
+# 🚀 3D Interactive Portfolio Website with an AI RAG Chatbot
 
-![Portfolio Preview](https://github.com/Abhiz2411/3D-Portfolio/blob/main/public/assets/nav-link-previews/home.png?raw=true)
+A **3D developer portfolio** built with **React, Vite, Three.js, Spline, GSAP, Framer Motion and Tailwind CSS**. It has a scrollytelling hero, an interactive 3D skills keyboard, a space theme, and my own **AI assistant**: a rate-limited **RAG chatbot** powered by Google Gemini that answers questions about my work and cites its sources.
 
+### 🌐 Live website: [abhijitzende.com](https://abhijitzende.com)
 
-## ✨ Features
+### 🤖 Chat with my AI assistant: [aichat.abhijitzende.com](https://aichat.abhijitzende.com)
 
-### 🎮 Interactive 3D Elements
+⭐ **If you like it, please star the repo. It helps other developers find it.**
 
-- **Custom 3D Keyboard**: Interactive Spline-powered keyboard with skills as keycaps that reveal titles and descriptions on hover
-- **3D Models**: Desktop PC, Earth, and other 3D assets using Three.js and React Three Fiber
-- **Particle Systems**: Dynamic star field background creating an immersive space environment
-- **Elastic Cursor**: Custom cursor with physics-based animations for enhanced interactivity
+![Tour of the 3D portfolio website: scrollytelling hero, testimonials, achievements, projects, 3D skills keyboard and 3D globe](.github/media/preview.gif)
 
-### 🎨 Visual & Animation
+▶️ [Watch the tour as a video (MP4)](.github/media/preview.mp4)
 
-- **Smooth Animations**: Powered by GSAP and Framer Motion for fluid scroll animations, hover effects, and element reveals
-- **Space Theme**: Dark cosmic background with particle effects and stellar animations
-- **Preloader**: Engaging loading screen with custom animations
-- **Easter Eggs**: Hidden interactive elements for curious visitors
+## 📑 Contents
 
-### 📱 Responsive Design
+[Features](#-features) · [AI chatbot](#-ai-rag-chatbot) · [Tech stack](#️-tech-stack) · [Getting started](#-getting-started) · [Make it yours](#-make-it-your-own) · [Deployment](#-deployment) · [FAQ](#-faq)
 
-- **Mobile-First**: Fully responsive across all devices and screen sizes
-- **Touch Optimized**: Smooth interactions on touch devices
-- **Performance Optimized**: Optimized 3D rendering and animations
+## 🔥 Features
 
-### 🎯 Sections
+### 🎬 Scrollytelling hero
 
-- **Hero**: Eye-catching introduction with 3D elements
-- **About**: Personal story and background
-- **Skills**: Interactive 3D keyboard showcasing technical skills
-- **Projects**: Portfolio of work with 3D project cards
-- **Achievements**: Timeline of accomplishments and certifications
-- **Contact**: Interactive contact form with 3D elements
+- A cinematic portrait sequence that plays as you scroll, with separate frames for desktop and mobile
+- A custom preloader that you can skip
 
-## 🛠️ Tech Stack
+### 🎹 Interactive 3D skills keyboard
 
-### Frontend & Framework
+- A **Spline** keyboard where each keycap is a skill
+- Hover or press a key to see the skill's title and description
 
-- **React 18** - Modern React with hooks and functional components
-- **Vite** - Lightning-fast build tool and development server
-- **React Router DOM** - Client-side routing
+### 🌌 Space-themed 3D design
 
-### 3D & Graphics
+- Animated star field and a 3D Earth built with **Three.js** and **React Three Fiber**
+- Heavy WebGL scenes unmount when off screen, which keeps mobile browsers stable
 
-- **Three.js** - 3D graphics library
-- **React Three Fiber** - React renderer for Three.js
-- **React Three Drei** - Useful helpers for React Three Fiber
-- **Spline Runtime** - Interactive 3D design tool integration
-- **Maath** - Mathematical utilities for 3D graphics
+### ✨ Animations and micro-interactions
 
-### Styling & UI
+- **GSAP** and **Framer Motion** scroll, hover and reveal animations
+- Elastic cursor, magnetic buttons, tilt cards, sound effects and hidden easter eggs
 
-- **Tailwind CSS** - Utility-first CSS framework
-- **PostCSS** - CSS processing
-- **Autoprefixer** - CSS vendor prefixing
+### 💼 Portfolio sections
 
-### Animations & Interactions
+- Testimonials, overview, an achievements timeline, project cards with detail pop-ups, skills and a contact form (**EmailJS**)
 
-- **GSAP** - Professional-grade animations
-- **Framer Motion** - Production-ready motion library
-- **React Tilt** - 3D tilt effects
-- **React Vertical Timeline Component** - Timeline animations
+### 🔍 SEO and performance
 
-### Utilities & Tools
+- Open Graph image, meta tags, `sitemap.xml`, `robots.txt`, web manifest and a themed 404 page
+- Below-the-fold sections are code-split and lazy loaded, and fonts are self-hosted
 
-- **React Icons** - Icon library
-- **EmailJS** - Email functionality
-- **Clsx & Tailwind Merge** - Conditional styling utilities
-- **Devtools Detector** - Development tools detection
+## 🤖 AI RAG chatbot
 
-## 🚀 Getting Started
+[![AI portfolio chatbot that answers questions from a resume, GitHub and LinkedIn with sources](.github/media/chatbot.jpg)](https://aichat.abhijitzende.com)
 
-### Prerequisites
+A **retrieval-augmented generation (RAG)** assistant that runs on the **Gemini free tier**, with no vector database. Full details are in [`chatbot/README.md`](chatbot/README.md).
 
-- **Node.js** (v16 or higher)
-- **npm** or **yarn** package manager
+- **Hybrid search:** BM25 keyword search and Gemini embeddings, merged with Reciprocal Rank Fusion
+- **Grounded answers:** streamed replies with citations back to resume, GitHub, LinkedIn and portfolio sources
+- **Free-tier protection:** per-visitor and global rate limits, a concurrency cap and a circuit breaker
+- **Safety:** input validation, a prompt-injection screen and an off-topic short-circuit that skips the model call
+- **Evaluation and tracing:** a golden-set eval script and a JSON trace for every request
+- **Friendly UI:** a cat that walks along the message box and a dog that naps by the headline 🐱🐶
 
-### Installation
+## 🛠️ Tech stack
 
-1. **Clone the repository:**
+| Area | Tools |
+|---|---|
+| Frontend | React 18, Vite, React Router |
+| 3D and WebGL | Three.js, React Three Fiber, Drei, Spline Runtime, Maath |
+| Animation | GSAP, Framer Motion, React Tilt, React Vertical Timeline |
+| Styling | Tailwind CSS, PostCSS |
+| Contact and analytics | EmailJS, Google Analytics 4 |
+| AI chatbot | Node.js, Express, Google Gemini API, BM25 + embeddings, Server-Sent Events |
+| Hosting | Ubuntu droplet, Nginx, Let's Encrypt, systemd |
 
-   ```bash
-   git clone https://github.com/Abhiz2411/3D-Portfolio.git
-   cd 3d-portfolio
-   ```
+## 🌟 Getting started
 
-2. **Install dependencies:**
+You need **Node.js 18 or newer** and npm.
 
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
+```bash
+git clone https://github.com/Abhiz2411/ai-3d-interactive-portfolio.git
+cd ai-3d-interactive-portfolio
+npm install
+cp .env.example .env    # add your EmailJS keys for the contact form
+npm run dev             # http://localhost:5173
+```
 
-3. **Start the development server:**
+The development server shows the full site. Add `?teaser` to the URL to preview the launch countdown screen.
 
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-4. **Open your browser:**
-   Navigate to [http://localhost:5173](http://localhost:5173) to see the magic!
-
-### Build for Production
+Production build:
 
 ```bash
 npm run build
-# or
-yarn build
+npm run preview
 ```
 
-### Preview Production Build
+### Run the AI chatbot locally
 
 ```bash
-npm run preview
-# or
-yarn preview
+cd chatbot
+npm install
+cp .env.example .env    # add your free GEMINI_API_KEY and set DEV_OPEN=1
+(cd web && npm install && npm run build)
+npm run dev             # http://localhost:3001
 ```
 
-## 📁 Project Structure
+On Windows, after that first setup, `.\dev-servers.cmd start` (or `stop`, `status`) runs the website and chatbot together.
+
+## 🎨 Make it your own
+
+| To change | Edit |
+|---|---|
+| Projects and achievements | `src/constants/index.js` |
+| Skills on the 3D keyboard | `src/constants/skills.js` |
+| About text and resume link | `src/components/About.jsx` |
+| Colours and text styles | `src/styles.js`, `tailwind.config.cjs`, `src/index.css` |
+| Hero frames | `public/assets/my-profile-hero-section*/` |
+| Chat button link | set `VITE_CHAT_URL` |
+| Analytics | set `VITE_GA_ID` to your own ID (otherwise mine is used) |
+| Chatbot knowledge | `chatbot/data/sources/`, then `npm run ingest` |
+
+Please replace my name, photos, testimonials, projects and chatbot data with your own before you publish.
 
 ```
-src/
-├── components/          # React components
-│   ├── canvas/         # 3D canvas components
-│   │   ├── Ball.jsx
-│   │   ├── Computers.jsx
-│   │   ├── Earth.jsx
-│   │   └── Stars.jsx
-│   ├── preloader/      # Loading screen
-│   ├── ui/            # UI components
-│   ├── About.jsx
-│   ├── Achievement.jsx
-│   ├── Contact.jsx
-│   ├── ElasticCursor.jsx
-│   ├── Feedbacks.jsx
-│   ├── Hero.jsx
-│   ├── Navbar.jsx
-│   ├── SkillKeyboard.jsx
-│   └── Works.jsx
-├── assets/            # Static assets
-│   ├── achievement/   # Achievement images
-│   ├── badge/        # Skill badges
-│   ├── fonts/        # Custom fonts
-│   └── project/      # Project images
-├── constants/         # Configuration files
-├── hoc/              # Higher-order components
-├── utils/            # Utility functions
-└── styles.js         # Global styles
+├── src/                 # portfolio website (React)
+│   ├── components/      # sections, 3D canvas, preloader, UI
+│   ├── constants/       # your content lives here
+│   └── utils/
+├── public/              # static assets, SEO files
+├── chatbot/             # RAG chatbot: server, web UI, data, deploy files
+└── scripts/deploy.sh    # server deploy script
 ```
-
-## 🎨 Customization
-
-### Adding New 3D Models
-
-1. Place your 3D models in the `public/` directory
-2. Import and use them in canvas components
-3. Ensure models are optimized for web (glTF format recommended)
-
-### Modifying Animations
-
-- **GSAP Animations**: Edit scroll-triggered animations in component files
-- **Framer Motion**: Modify motion variants in components
-- **3D Animations**: Update Three.js animations in canvas components
-
-### Styling Changes
-
-- **Tailwind Classes**: Modify existing classes or add custom ones
-- **Global Styles**: Update `src/styles.js` for theme changes
-- **Component Styles**: Edit individual component styling
 
 ## 🚀 Deployment
 
-### Vercel (Recommended)
+- **Website:** `npm run build` creates a static `dist/` folder that any static host can serve. The live site runs on an Ubuntu server with Nginx, and [`scripts/deploy.sh`](scripts/deploy.sh) pulls, builds and publishes it.
+- **Chatbot:** a Node service behind Nginx with systemd. See [`chatbot/deploy/`](chatbot/deploy/). Keep your API key only on the server.
 
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Vercel will automatically deploy your site
+## ❓ FAQ
 
-### Other Platforms
+**Can I use this as my own developer portfolio template?**
+Yes. The code is MIT licensed. Swap in your own content, and a star or a credit link is appreciated.
 
-- **GitHub Pages**: Deploy using GitHub Actions
-- **Firebase Hosting**: Use Firebase CLI
-- **AWS S3**: Upload built files to S3 bucket
+**Do I need to pay for the AI chatbot?**
+It is designed for the Gemini API free tier, and the rate limits help you stay within it. Check Google's current quotas.
+
+**Do I need a vector database for the RAG chatbot?**
+Not for a small corpus like a resume and GitHub profile. This one searches in memory.
 
 ## 🤝 Contributing
 
-Contributions are welcome! Here's how you can help:
+Issues and pull requests are welcome. Fork the repo, create a branch, commit your change and open a pull request.
 
-1. **Fork the repository**
-2. **Create a feature branch**: `git checkout -b feature/amazing-feature`
-3. **Commit your changes**: `git commit -m 'Add amazing feature'`
-4. **Push to the branch**: `git push origin feature/amazing-feature`
-5. **Open a Pull Request**
+## 💖 Acknowledgments
 
-### Development Guidelines
+A big thank you to [Naresh Khatri](https://github.com/Naresh-Khatri/Portfolio), whose portfolio and 3D keyboard idea inspired my work. Thanks also to the Spline, Three.js, GSAP, Framer Motion and Tailwind CSS communities.
 
-- Follow React best practices
-- Maintain responsive design
-- Optimize 3D performance
-- Add meaningful commit messages
-- Test across different devices
+My earlier Next.js version lives at [3D-interactive-portfolio](https://github.com/Abhiz2411/3D-interactive-portfolio).
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+[MIT](LICENSE)
 
-## 🙏 Acknowledgments
+## 📬 Contact
 
-- **Spline** for 3D design tools
-- **Three.js** community for 3D graphics
-- **GSAP** for powerful animations
-- **Framer Motion** for React animations
-- **Tailwind CSS** for utility-first styling
-
-## 📞 Contact
-
-- **GitHub**: [@Abhiz2411](https://github.com/Abhiz2411)
-- **LinkedIn**: [Abhijit Zende](https://www.linkedin.com/in/zende-abhijit/)
-- **Email**: abhijitzende75@gmail.com
+- **Website:** [abhijitzende.com](https://abhijitzende.com)
+- **LinkedIn:** [Abhijit Zende](https://www.linkedin.com/in/zende-abhijit/)
+- **GitHub:** [@Abhiz2411](https://github.com/Abhiz2411)
+- **Email:** abhijitzende75@gmail.com
 
 ---
 
-⭐ **Star this repository if you found it helpful!**
+⭐ **Found this useful? Star the repo and share it!**
