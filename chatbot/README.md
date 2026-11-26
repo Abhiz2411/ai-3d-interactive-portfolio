@@ -47,6 +47,25 @@ Until `LAUNCH_AT` (default 2026-11-24T00:00:00+05:30) the server returns only a 
 (and 403 for `/api/*`). It is checked server-side on every request, so no client trick bypasses it.
 Preview early with `https://aichat.abhijitzende.com/?preview=<OWNER_TOKEN>` (sets a 30-day cookie).
 
+## Chat traces
+
+Every `/api/chat` request is written as one JSON line to `data/state/logs/chat-YYYY-MM-DD.jsonl`
+(Indian-time days): question, history, retrieved chunks and scores, the exact prompt, answer,
+model, token usage, latency and status (`answered`, `off_topic`, `blocked_injection`, `rate_*`,
+`breaker_open`, `invalid`, `aborted`, `empty_answer`, `error`). No IP addresses are stored; the
+visitor id changes daily. Emails, phone numbers and key-like strings are masked. Files are
+owner-only, kept 90 days, capped at 20 MB per day. The chat UI tells visitors chats are saved.
+Set `LOG_CHATS=0` to turn logging off.
+
+```
+node scripts/logs.mjs                 # last 20 questions and answers
+node scripts/logs.mjs --stats         # counts per day
+node scripts/logs.mjs --search rag    # filter
+node scripts/logs.mjs --id 1a2b3c4d   # full trace
+# from your own machine:
+ssh deploy@<droplet> 'cd ~/chat-src/chatbot && node scripts/logs.mjs'
+```
+
 ## Refreshing the data
 
 ```

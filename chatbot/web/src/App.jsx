@@ -292,7 +292,7 @@ export default function App() {
             )}
           </form>
           <div className="meta">
-            <span>AI can make mistakes. Confirm key details with Abhijit.</span>
+            <span>AI can make mistakes. Chats are saved to improve answers.</span>
             <span className={nearLimit ? "meta__warn" : ""}>
               {nearLimit ? `${input.length}/${MAX_CHARS}` : remaining !== null ? `${remaining} ${remaining === 1 ? "message" : "messages"} left today` : ""}
             </span>

@@ -9,6 +9,7 @@
     "extract:portfolio": "node scripts/extract-portfolio.mjs",
     "build:index": "node scripts/build-index.mjs",
     "ingest": "npm run fetch:github && npm run extract:portfolio && npm run build:index",
+    "logs": "node scripts/logs.mjs",
     "eval": "node scripts/eval.mjs",
     "start": "node server/server.js",
     "dev": "node --watch server/server.js"

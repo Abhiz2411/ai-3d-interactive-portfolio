@@ -5,9 +5,10 @@ import path from "node:path";
 import { ROOT, config } from "./config.js";
 import { GeminiError, streamAnswer } from "./gemini.js";
 import { CANNED, looksLikeInjection, validate } from "./guard.js";
-import { check, consume, remainingFor, stats } from "./limits.js";
+import { check, consume, hashIp, remainingFor, stats } from "./limits.js";
 import { buildContents, SYSTEM_PROMPT } from "./prompt.js";
 import { loadIndex, retrieve, tokenize } from "./retrieval.js";
+import { startTrace } from "./trace.js";
 
 if (!config.geminiKey) console.warn("[warn] GEMINI_API_KEY is not set; chat will fail.");
 const idx = loadIndex();
@@ -95,20 +96,33 @@ const REASONS = {
 let breakerUntil = 0; // set when Gemini reports quota exhaustion
 
 app.post("/api/chat", async (req, res) => {
-  const v = validate(req.body);
-  if (!v.ok) return res.status(400).json({ error: v.code, message: v.message });
-
   const ip = req.ip || req.socket.remoteAddress || "";
+  const trace = startTrace({ visitorHash: hashIp(ip) });
+
+  const v = validate(req.body);
+  if (!v.ok) {
+    const raw = Array.isArray(req.body?.messages) ? req.body.messages.at(-1)?.content : "";
+    trace.data.question = typeof raw === "string" ? raw.slice(0, config.maxUserChars) : "";
+    trace.data.error = v.code;
+    trace.end("invalid");
+    return res.status(400).json({ error: v.code, message: v.message });
+  }
+
   const last = v.messages[v.messages.length - 1].content;
+  trace.data.question = last;
+  trace.data.history = v.messages.slice(0, -1);
 
   if (looksLikeInjection(last)) {
     const send = sse(res);
+    trace.data.answer = CANNED.injection;
+    trace.end("blocked_injection");
     send({ t: "token", v: CANNED.injection });
     send({ t: "done", remaining: remainingFor(ip), sources: [] });
     return res.end();
   }
 
   if (Date.now() < breakerUntil) {
+    trace.end("breaker_open");
     return res
       .status(503)
       .json({ error: "upstream", message: "The assistant is resting for a moment. Please try again shortly." });
@@ -116,6 +130,7 @@ app.post("/api/chat", async (req, res) => {
 
   const gate = check(ip);
   if (!gate.ok) {
+    trace.end(`rate_${gate.reason}`);
     res.setHeader("Retry-After", String(gate.retryAfter));
     return res.status(429).json({
       error: `rate_${gate.reason}`,
@@ -129,6 +144,12 @@ app.post("/api/chat", async (req, res) => {
   const ac = new AbortController();
   res.on("close", () => ac.abort());
   const send = sse(res);
+  const emit = (text) => {
+    trace.data.latencyMs.firstToken ??= trace.elapsed();
+    trace.data.answer += text;
+    send({ t: "token", v: text });
+  };
+  let status = "answered";
 
   try {
     // Short follow-ups ("and his education?") retrieve better with the previous question.
@@ -138,26 +159,49 @@ app.post("/api/chat", async (req, res) => {
     const r = await retrieve(query, { signal: ac.signal });
     const offTopic = r.bestBm25 === 0 && (!r.usedDense || r.bestDense < DENSE_FLOOR);
 
+    trace.data.latencyMs.retrieval = trace.elapsed();
+    trace.data.retrieval = {
+      query,
+      usedDense: r.usedDense,
+      bestDense: r.bestDense,
+      bestBm25: r.bestBm25,
+      offTopic,
+      chunks: r.hits.map((h, i) => ({ n: i + 1, title: h.title, source: h.source, score: h.score, text: h.text })),
+    };
+
     const sources = r.hits.map((h, i) => ({ n: i + 1, title: h.title, source: h.source, url: h.url }));
     send({ t: "meta", sources: offTopic ? [] : sources });
 
     if (offTopic) {
-      send({
-        t: "token",
-        v: `I don't have anything about that in Abhijit's resume, LinkedIn or GitHub. Try asking about his projects, experience or skills, or reach him through the [contact section](${config.contactUrl}).`,
-      });
+      status = "off_topic";
+      emit(`I don't have anything about that in Abhijit's resume, LinkedIn or GitHub. Try asking about his projects, experience or skills, or reach him through the [contact section](${config.contactUrl}).`);
     } else {
+      const contents = buildContents(v.messages, r.hits);
+      trace.data.generation = {
+        requestedModel: config.model,
+        temperature: 0.3,
+        maxOutputTokens: config.maxOutputTokens,
+        system: SYSTEM_PROMPT,
+        contents,
+      };
       for await (const piece of streamAnswer({
         system: SYSTEM_PROMPT,
-        contents: buildContents(v.messages, r.hits),
+        contents,
         signal: ac.signal,
+        info: trace.data.generation,
       })) {
-        send({ t: "token", v: piece });
+        emit(piece);
       }
+      if (!trace.data.answer) status = "empty_answer";
     }
     send({ t: "done", remaining: slot.remaining });
   } catch (err) {
-    if (ac.signal.aborted) return;
+    if (ac.signal.aborted) {
+      status = "aborted"; // visitor pressed stop or closed the tab
+      return;
+    }
+    status = "error";
+    trace.data.error = err instanceof GeminiError ? `gemini ${err.status}: ${err.message}` : String(err?.message);
     if (err instanceof GeminiError && err.status === 429) {
       breakerUntil = Date.now() + 60_000; // stop hammering an exhausted quota
       send({ t: "error", code: "upstream", message: "The assistant is at capacity right now. Please try again in a minute." });
@@ -167,6 +211,7 @@ app.post("/api/chat", async (req, res) => {
     }
   } finally {
     slot.release();
+    trace.end(status);
     res.end();
   }
 });

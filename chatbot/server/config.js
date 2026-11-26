@@ -51,6 +51,11 @@ export const config = {
   // Local development bypasses the gate.
   devOpen: process.env.DEV_OPEN === "1",
 
+  // ---- chat traces (data/state/logs, one JSON line per request) ----
+  logChats: process.env.LOG_CHATS !== "0",
+  logRetentionDays: int("LOG_RETENTION_DAYS", 90),
+  logMaxBytesPerDay: int("LOG_MAX_BYTES_PER_DAY", 20 * 1024 * 1024),
+
   stateDir: process.env.STATE_DIR || path.join(ROOT, "data", "state"),
   ipSalt: process.env.IP_SALT || "change-me-in-env",
   contactUrl: "https://abhijitzende.com/#contact",

@@ -77,7 +77,7 @@ export async function embedQuery(text, signal) {
  * and the fallback only if the primary is missing (404) so a fallback never
  * silently doubles quota use on rate-limit errors.
  */
-export async function* streamAnswer({ system, contents, signal }) {
+export async function* streamAnswer({ system, contents, signal, info = {} }) {
   const body = {
     system_instruction: { parts: [{ text: system }] },
     contents,
@@ -96,6 +96,7 @@ export async function* streamAnswer({ system, contents, signal }) {
       body: JSON.stringify(body),
       signal,
     });
+    info.model = model;
     if (res.status !== 404) break;
   }
   if (!res.ok) throw new GeminiError(res.status, (await res.text()).slice(0, 300));
@@ -120,6 +121,8 @@ export async function* streamAnswer({ system, contents, signal }) {
       try {
         const j = JSON.parse(data);
         const cand = j.candidates?.[0];
+        if (j.usageMetadata) info.usage = j.usageMetadata;
+        if (cand?.finishReason) info.finishReason = cand.finishReason;
         for (const p of cand?.content?.parts ?? []) if (p.text && !p.thought) yield p.text;
         if (cand?.finishReason === "SAFETY") yield "\n\n(I can't answer that one.)";
       } catch {
