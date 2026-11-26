@@ -117,7 +117,7 @@ On Windows, after that first setup, `.\dev-servers.cmd start` (or `stop`, `statu
 | Colours and text styles | `src/styles.js`, `tailwind.config.cjs`, `src/index.css` |
 | Hero frames | `public/assets/my-profile-hero-section*/` |
 | Chat button link | set `VITE_CHAT_URL` |
-| Analytics | set `VITE_GA_ID` to your own ID (otherwise mine is used) |
+| Analytics | set `VITE_GA_ID` to your own ID (the built-in one only runs on my domain) |
 | Chatbot knowledge | `chatbot/data/sources/`, then `npm run ingest` |
 
 Please replace my name, photos, testimonials, projects and chatbot data with your own before you publish.
@@ -154,7 +154,7 @@ Issues and pull requests are welcome. Fork the repo, create a branch, commit you
 
 ## 💖 Acknowledgments
 
-A big thank you to [Naresh Khatri](https://github.com/Naresh-Khatri/Portfolio), whose portfolio and 3D keyboard idea inspired my work. Thanks also to the Spline, Three.js, GSAP, Framer Motion and Tailwind CSS communities.
+Thanks to the Spline, Three.js, GSAP, Framer Motion and Tailwind CSS communities.
 
 My earlier Next.js version lives at [3D-interactive-portfolio](https://github.com/Abhiz2411/3D-interactive-portfolio).
 
