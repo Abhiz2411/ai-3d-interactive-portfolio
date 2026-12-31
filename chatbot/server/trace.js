@@ -9,6 +9,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { appendFile, mkdirSync, readdirSync, statSync, unlinkSync } from "node:fs";
 import path from "node:path";
 import { config } from "./config.js";
+import { exportTrace } from "./langfuse.js";
 
 export const LOG_DIR = path.join(config.stateDir, "logs");
 
@@ -96,7 +97,9 @@ export function startTrace({ visitorHash }) {
       trace.status = status;
       trace.latencyMs.total = Date.now() - t0;
       const { id, timestamp, visitor, ...rest } = trace;
-      write({ id, timestamp, visitor, ...redactDeep(rest) });
+      const record = { id, timestamp, visitor, ...redactDeep(rest) };
+      write(record);
+      exportTrace(record); // Langfuse, if configured; gets the redacted copy only
     },
   };
 }

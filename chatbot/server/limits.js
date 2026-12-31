@@ -14,10 +14,10 @@ const FILE = path.join(config.stateDir, "limits.json");
 const pacificDay = () =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(new Date());
 
-let state = { day: pacificDay(), global: 0, ips: {} };
+let state = { day: pacificDay(), global: 0, ips: {}, hits: {} };
 try {
   const saved = JSON.parse(readFileSync(FILE, "utf8"));
-  if (saved.day === state.day) state = saved;
+  if (saved.day === state.day) state = { hits: {}, ...saved };
 } catch {
   /* first run */
 }
@@ -28,7 +28,7 @@ let dirty = false;
 const rollDay = () => {
   const today = pacificDay();
   if (state.day !== today) {
-    state = { day: today, global: 0, ips: {} };
+    state = { day: today, global: 0, ips: {}, hits: {} };
     windows.clear();
     dirty = true;
   }
@@ -57,12 +57,52 @@ function persist() {
 setInterval(persist, 10_000).unref();
 for (const sig of ["SIGINT", "SIGTERM", "exit"]) process.on(sig, () => persist());
 
-/** Check without consuming. */
-export function check(ip) {
+/**
+ * Per-minute check that runs for every request, cached or not. Call touch()
+ * once it passes, so the request counts toward the sliding window exactly once.
+ */
+export function checkMinute(ip) {
   rollDay();
   const id = hashIp(ip);
   const now = Date.now();
   const recent = (windows.get(id) || []).filter((t) => now - t < 60_000);
+  if (recent.length >= config.perIpPerMinute)
+    return {
+      ok: false,
+      reason: "minute",
+      remaining: Math.max(0, config.perIpPerDay - (state.ips[id] || 0)),
+      retryAfter: Math.ceil((60_000 - (now - recent[0])) / 1000),
+    };
+  return { ok: true };
+}
+
+export function touch(ip) {
+  const id = hashIp(ip);
+  const now = Date.now();
+  const recent = (windows.get(id) || []).filter((t) => now - t < 60_000);
+  recent.push(now);
+  windows.set(id, recent);
+}
+
+/** Cached or canned answers: no model quota, but a separate daily cap per visitor. */
+export function hitAllowed(ip) {
+  rollDay();
+  return (state.hits[hashIp(ip)] || 0) < config.perIpHitsPerDay;
+}
+export function noteHit(ip) {
+  rollDay();
+  const id = hashIp(ip);
+  state.hits[id] = (state.hits[id] || 0) + 1;
+  dirty = true;
+}
+
+/** Check without consuming. Pass { touched: true } if touch() already counted this request. */
+export function check(ip, { touched = false } = {}) {
+  rollDay();
+  const id = hashIp(ip);
+  const now = Date.now();
+  const all = (windows.get(id) || []).filter((t) => now - t < 60_000);
+  const recent = touched ? all.slice(0, -1) : all;
   const day = state.ips[id] || 0;
 
   if (state.global >= config.globalPerDay)
@@ -82,13 +122,10 @@ export function check(ip) {
 }
 
 /** Consume one unit (call right before spending quota) and take a concurrency slot. */
-export function consume(ip) {
+export function consume(ip, { touched = false } = {}) {
   rollDay();
   const id = hashIp(ip);
-  const now = Date.now();
-  const recent = (windows.get(id) || []).filter((t) => now - t < 60_000);
-  recent.push(now);
-  windows.set(id, recent);
+  if (!touched) touch(ip);
   state.ips[id] = (state.ips[id] || 0) + 1;
   state.global += 1;
   inFlight += 1;

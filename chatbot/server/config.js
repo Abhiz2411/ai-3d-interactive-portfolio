@@ -38,6 +38,22 @@ export const config = {
   // quota reset). Kept well under the lowest published Flash-Lite free RPD.
   globalPerDay: int("LIMIT_GLOBAL_PER_DAY", 350),
   maxConcurrent: int("LIMIT_MAX_CONCURRENT", 3),
+  // Answers served from the cache cost no model quota, but are still capped per
+  // visitor per day so the endpoint cannot be scraped for free.
+  perIpHitsPerDay: int("LIMIT_HITS_PER_IP_PER_DAY", 100),
+
+  // ---- answer cache (exact + semantic) ----
+  cacheEnabled: process.env.CACHE !== "0",
+  cacheMaxEntries: int("CACHE_MAX_ENTRIES", 300),
+  cacheTtlDays: int("CACHE_TTL_DAYS", 7),
+  // Gemini query embeddings separate paraphrases from different questions poorly
+  // (measured: paraphrases 0.68-0.93, different questions 0.67-0.76), so a
+  // similarity score is never enough alone. A semantic hit needs one of:
+  //   - similarity >= cacheSemThreshold AND >= cacheMinChunkOverlap of the top 3 chunks shared, or
+  //   - similarity >= cacheSemFloor AND all 3 top chunks identical.
+  cacheSemThreshold: Number(process.env.CACHE_SEM_THRESHOLD ?? 0.93),
+  cacheMinChunkOverlap: int("CACHE_MIN_CHUNK_OVERLAP", 2),
+  cacheSemFloor: Number(process.env.CACHE_SEM_FLOOR ?? 0.78),
 
   // ---- request shape ----
   maxUserChars: int("MAX_USER_CHARS", 500),

@@ -66,6 +66,39 @@ node scripts/logs.mjs --id 1a2b3c4d   # full trace
 ssh deploy@<droplet> 'cd ~/chat-src/chatbot && node scripts/logs.mjs'
 ```
 
+## Langfuse
+
+When `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` are set, each finished trace is also sent to
+Langfuse as a root `chat` span with a `retrieval` child (titles and scores) and a `gemini-generate`
+generation child (model, token usage, time to first token). It posts OTLP/JSON to
+`/api/public/otel/v1/traces` from `server/langfuse.js`, with no SDK (the SDK needs Node 22; the server
+runs Node 20). The copy sent is the already-masked one; the system prompt and passage text are not
+sent. Failures are logged once and never affect chat. `npm run test:langfuse` checks the span builder
+offline.
+
+## Answer cache
+
+Two layers sit in front of Gemini (`server/cache.js`, stored in `data/state/cache.json`):
+
+1. **Exact:** the normalised question (lowercase, punctuation removed) is looked up before any model
+   or embedding call.
+2. **Semantic:** the retrieval query embedding is compared with cached ones. A hit needs cosine
+   similarity of at least 0.93 with 2 of the top 3 retrieved chunks shared, or at least 0.78 with all
+   3 shared. Similarity alone is not trusted, because Gemini embeddings put different questions
+   close together.
+
+Only single-turn, complete (`STOP`), non-playful answers are stored, never ones containing an email,
+phone number or a confidential term. Entries expire after 7 days (plus jitter) and the whole cache
+resets when the index, prompt version or model changes. Cache hits skip the generation quota but have
+their own per-minute and daily limits. `npm run test:cache` runs the offline tests; `npm run smoke`
+walks the live paths.
+
+## Confidential work
+
+Details of the owner's employer work are deliberately not in the corpus. `server/confidential.js` lists
+blocked terms: matching chunks are dropped when the index is built and loaded, questions naming them
+get a fixed reply without calling the model, and answers containing them are discarded and never cached.
+
 ## Refreshing the data
 
 ```

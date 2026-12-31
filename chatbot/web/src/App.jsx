@@ -34,11 +34,16 @@ const store = {
 let uid = 0;
 const nextId = () => `m${Date.now().toString(36)}${uid++}`;
 
+// When the assistant says it has no answer, the model sometimes still tacks on
+// citation numbers. They would point at unrelated sources, so hide them.
+const REFUSAL = /\b(does not|doesn't|do not|don't|isn't|is not) (contain|have|include|list)\b|\bno (relevant )?information\b/i;
+const displayText = (m) => (REFUSAL.test(m.content) ? m.content.replace(/\s*(\[\d{1,2}\])+/g, "") : m.content);
+
 const SOURCE_LABEL = { resume: "Resume", linkedin: "LinkedIn", github: "GitHub", portfolio: "Portfolio" };
 
 function Sources({ message }) {
   // Show only sources the answer actually cited, de-duplicated by document.
-  const cited = new Set([...message.content.matchAll(/\[(\d{1,2})\]/g)].map((m) => Number(m[1])));
+  const cited = new Set([...displayText(message).matchAll(/\[(\d{1,2})\]/g)].map((m) => Number(m[1])));
   const seen = new Set();
   const list = (message.sources || []).filter((s) => {
     if (!cited.has(s.n) || seen.has(s.title)) return false;
@@ -86,7 +91,7 @@ function Message({ m }) {
       <div className="reply">
         {m.content ? (
           <div className="prose">
-            <Markdown text={m.content} sources={m.sources} />
+            <Markdown text={displayText(m)} sources={m.sources} />
           </div>
         ) : m.streaming ? (
           <div className="typing" role="status" aria-label="Assistant is thinking"><i /><i /><i /></div>

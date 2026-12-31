@@ -9,7 +9,7 @@ He posts a weekly learn-in-public series on AI, Data Science and DevOps ("Week 6
 ## LinkedIn work history
 - Lead AI Engineer, Pure Billion Technologies, full-time, Apr 2026 - present, Mumbai, on-site.
 - AI Development Intern, Pure Billion Technologies, Oct 2025 - Nov 2025, Mumbai.
-- DevOps Intern, StarAgile, internship, Jul 2024 - Oct 2024.
+- DevOps Intern, StarAgile, internship, Jun 2024 - Oct 2024.
 - Trainee Software Engineer, Kanaka Software, full-time, Sep 2023 - Jun 2024, Pune district.
 
 ## Honors and awards (LinkedIn)

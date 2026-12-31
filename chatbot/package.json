@@ -11,6 +11,9 @@
     "ingest": "npm run fetch:github && npm run extract:portfolio && npm run build:index",
     "logs": "node scripts/logs.mjs",
     "eval": "node scripts/eval.mjs",
+    "test:cache": "node scripts/cache-test.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "test:langfuse": "node scripts/langfuse-test.mjs",
     "start": "node server/server.js",
     "dev": "node --watch server/server.js"
   },

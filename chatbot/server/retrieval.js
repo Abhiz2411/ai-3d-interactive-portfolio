@@ -2,9 +2,11 @@
 // tech terms) + dense cosine (meaning), fused with Reciprocal Rank Fusion.
 // The corpus is ~100 chunks, so a vector database would add latency and ops
 // for no benefit; brute-force cosine over 768-d vectors takes well under 1 ms.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ROOT, config } from "./config.js";
+import { isConfidential } from "./confidential.js";
 import { embedQuery } from "./gemini.js";
 
 const STOP = new Set(
@@ -28,12 +30,17 @@ let avgLen = 0;
 
 export function loadIndex(file = path.join(ROOT, "data", "index.json")) {
   const index = JSON.parse(readFileSync(file, "utf8"));
-  chunks = index.chunks;
+  chunks = index.chunks.filter((c) => !isConfidential(`${c.title}\n${c.text}`));
   docTokens = chunks.map((c) => tokenize(`${c.title} ${c.text}`));
   df = new Map();
   for (const toks of docTokens) for (const t of new Set(toks)) df.set(t, (df.get(t) || 0) + 1);
   avgLen = docTokens.reduce((s, t) => s + t.length, 0) / Math.max(1, docTokens.length);
-  return { count: chunks.length, builtAt: index.builtAt };
+  // Changes whenever the data changes, so cached answers never outlive their sources.
+  const corpus = createHash("sha1")
+    .update(chunks.map((c) => c.id + c.text.length).join(",") + index.builtAt)
+    .digest("hex")
+    .slice(0, 10);
+  return { count: chunks.length, builtAt: index.builtAt, corpus };
 }
 
 function bm25(queryTokens, k1 = 1.4, b = 0.75) {
@@ -73,11 +80,13 @@ export async function retrieve(query, { k = config.topK, signal } = {}) {
   const sparse = bm25(qTokens);
 
   let dense = null;
+  let qv = null;
   try {
-    const qv = await embedQuery(query, signal);
+    qv = await embedQuery(query, signal);
     dense = chunks.map((c) => dot(qv, c.embedding));
   } catch {
     dense = null; // embedding quota/network issue: degrade to BM25 only
+    qv = null;
   }
 
   const sparseRank = rank(sparse);
@@ -99,5 +108,6 @@ export async function retrieve(query, { k = config.topK, signal } = {}) {
     bestDense: dense ? Math.max(...dense) : 0,
     bestBm25: sparseRank[0]?.s ?? 0,
     usedDense: !!dense,
+    embedding: qv, // reused by the semantic cache, no second embedding call
   };
 }

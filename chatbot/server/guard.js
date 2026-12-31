@@ -24,6 +24,8 @@ const INJECTION = [
 export const CANNED = {
   injection:
     "I can only talk about Abhijit's work, projects and background. Ask me about his experience, GenAI projects or skills.",
+  confidential:
+    "Details of Abhijit's work at his employer are confidential, so I can't discuss that. I'm happy to talk about his personal and open-source projects, skills, education or writing instead.",
   empty: "Ask me something about Abhijit, for example his projects, experience or skills.",
   tooLong: `Please keep questions under ${config.maxUserChars} characters.`,
   malformed: "That request didn't look right. Please try again.",
@@ -63,3 +65,11 @@ export function validate(body) {
 }
 
 export const looksLikeInjection = (text) => INJECTION.some((re) => re.test(text));
+
+// Harmless playful or personal questions ("how tall is he", "tell me a joke").
+// Off-topic questions that match are let through to the model, which answers
+// with light humour and no invented facts (see PLAYFUL QUESTIONS in prompt.js).
+const PLAYFUL =
+  /\b(jokes?|funny|humou?r|roast|riddle|puns?|height|tall|short|weigh|single|married|girlfriend|boyfriend|wife|crush|dating|favou?rites?|fav|chai|coffee|tea|pizza|food|biryani|hobby|hobbies|pets?|cat|dog|movies?|songs?|music|cricket|gaming|tabs or spaces|vim|emacs|sleep|nap|birthday|zodiac|embarrass\w*|fears?|afraid|superpower|sing|dance|cook|laugh|bored|hungry)\b/i;
+const ABOUT_HIM = /\b(he|his|him|abhijit|you|your|yours)\b/i;
+export const looksPlayful = (text) => PLAYFUL.test(text) && ABOUT_HIM.test(text);

@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { embedDocuments } from "../server/gemini.js";
 import { config } from "../server/config.js";
+import { isConfidential } from "../server/confidential.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = (...p) => path.join(here, "../data", ...p);
@@ -21,6 +22,10 @@ const chunks = [];
 const add = (source, title, text, url = "") => {
   const body = text.trim();
   if (body.length < 40) return;
+  if (isConfidential(`${title}\n${body}`)) {
+    console.warn(`[skip] confidential term in chunk "${title}"`);
+    return;
+  }
   chunks.push({ id: `${source}-${chunks.length}`, source, title, text: body, url });
 };
 
@@ -71,6 +76,7 @@ async function markdownSource(file, source, label, url) {
 
 await markdownSource("resume.md", "resume", "Resume", "https://abhijitzende.com");
 await markdownSource("linkedin.md", "linkedin", "LinkedIn", "https://www.linkedin.com/in/zende-abhijit/");
+await markdownSource("fun.md", "portfolio", "About this assistant", "https://aichat.abhijitzende.com");
 
 // ---- GitHub ----
 const gh = JSON.parse(await readFile(data("github.json"), "utf8"));
