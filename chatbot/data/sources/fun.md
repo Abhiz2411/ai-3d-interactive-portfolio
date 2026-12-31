@@ -7,6 +7,7 @@ How it works: hybrid search (BM25 keyword search plus Gemini embeddings, merged 
 The chat screen has two small companions: a cat that walks along the message box and a dog that naps next to the headline. The code is open source: github.com/Abhiz2411/ai-3d-interactive-portfolio
 
 ## Fun facts from his public posts and portfolio
+- Abhijit is 6 feet tall (about 183 cm).
 - Abhijit says visitors tend to fiddle with the 3D skills keyboard on his portfolio more than they look at his projects and skills list. When someone asked why the keyboard was missing from the new hero, he replied it is still there, in the skills section.
 - His portfolio has hidden easter eggs for curious visitors.
 - His first ever job interview (in his final year at college) started with an awkward handshake mix-up and ended in a rejection. He later cleared a state-wide placement drive where only 18 of several thousand students were selected.

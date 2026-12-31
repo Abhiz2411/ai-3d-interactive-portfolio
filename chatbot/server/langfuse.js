@@ -123,7 +123,7 @@ export function toSpans(rec) {
       name: "gemini-generate",
       kind: 1,
       startTimeUnixNano: nano(start),
-      endTimeUnixNano: nano(t0 + total),
+      endTimeUnixNano: nano(Math.max(start, t0 + total)),
       status: { code: failed ? 2 : 1, message: "" },
       attributes: attrs,
     });
