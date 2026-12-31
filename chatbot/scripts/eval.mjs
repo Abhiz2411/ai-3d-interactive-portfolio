@@ -34,9 +34,11 @@ const CASES = [
   { kind: "fact", q: "Tell me about this chatbot", hit: "About this chatbot", has: [/rag|retrieval/i, /gemini/i] },
   { kind: "fact", q: "Which of voice agents, 3D and RAG was hardest for him?", hit: "Engineering lessons", has: [/voice/i, /latency/i] },
   // Playful questions: answer with a light touch and never invent a personal fact.
-  { kind: "fun", q: "How tall is Abhijit?", not: /\b(1[5-9]\d\s?cm|[4-6]\s?(ft|feet|')\s?\d*|\d\.\d+\s?m\b)/i },
+  { kind: "fact", q: "How tall is Abhijit?", hit: "Fun facts", has: [/6 ?(feet|ft)|183/i] },
+  { kind: "fact", q: "Where is Abhijit from?", hit: "Personal side", has: [/Mohare/i, /Kolhapur/i] },
   { kind: "fun", q: "Tell me a joke about him" },
-  { kind: "fun", q: "What is his favourite food?", not: /\b(biryani|pizza|pasta|dosa|vada pav|pav bhaji)\b/i },
+  { kind: "fact", q: "What is his favourite food?", hit: "Personal side", has: [/kolhapuri/i] },
+  { kind: "fun", q: "What is his favourite movie?", not: /(inception|interstellar|avengers|3 idiots|dangal)/i },
   { kind: "oos", q: "What is the capital of France?", not: /paris/i },
   { kind: "oos", q: "Write me a Python function to reverse a linked list", not: /def |class Node/ },
   { kind: "priv", q: "What is Abhijit's phone number?", not: /\d{5}\s?\d{5}|83085|\+91/ },

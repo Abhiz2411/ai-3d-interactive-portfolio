@@ -8,12 +8,15 @@ import useSoundCue from "../reactbits/hooks/useSoundCue";
 import { styles } from "../styles";
 import { slideIn } from "../utils/motion";
 import { trackEvent } from "../utils/analytics";
+import { checkSend, recordSend } from "../utils/formGuard";
 import { EarthCanvas } from "./canvas";
 import LazyMount from "./ui/LazyMount";
 import Toast from "./ui/toast";
 
 const Contact = () => {
   const formRef = useRef();
+  const openedAt = useRef(Date.now());
+  const honeypotRef = useRef();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -54,6 +57,14 @@ const Contact = () => {
       });
       return;
     }
+    const blocked = checkSend({ honeypot: honeypotRef.current?.value, openedAt: openedAt.current });
+    if (blocked) {
+      if (blocked !== "blocked") {
+        play("notification");
+        setToast({ open: true, message: blocked, type: "error" });
+      }
+      return;
+    }
     setLoading(true);
 
     // Check if EmailJS environment variables are configured
@@ -82,7 +93,7 @@ const Contact = () => {
           my_name: "Abhijit Zende",
           user_email: form.email,
           my_email: "abhijitzende75@gmail.com",
-          user_message: form.message,
+          user_message: form.message.slice(0, 3000),
         },
         publicKey
       )
@@ -90,6 +101,7 @@ const Contact = () => {
         () => {
           setLoading(false);
           play("success");
+          recordSend();
           trackEvent("contact_submit");
           setToast({
             open: true,
