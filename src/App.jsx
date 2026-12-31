@@ -2,7 +2,10 @@ import { motion } from "framer-motion";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { BrowserRouter } from "react-router-dom";
 
-import { About, Navbar, Preloader, ScrollyHero } from "./components";
+import About from "./components/About";
+import Navbar from "./components/Navbar";
+import Preloader from "./components/preloader";
+import ScrollyHero from "./components/ScrollyHero";
 import EasterEggs from "./components/EasterEggs";
 import ElasticCursor from "./components/ElasticCursor";
 import NotFound from "./components/NotFound";
