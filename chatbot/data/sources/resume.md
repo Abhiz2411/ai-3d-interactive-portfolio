@@ -27,7 +27,7 @@ Works on agentic AI and generative AI (GenAI) products. The details of this work
 ## Experience: AI Development Intern, Pure Billion Technologies (Oct 2025 - Nov 2025, Mumbai)
 Worked on AI and generative AI. The details of this work are confidential and are not shared here.
 
-## Experience: DevOps Intern, StarAgile (Jun 2024 - Oct 2024)
+## Experience: DevOps Intern, StarAgile (Jul 2024 - Oct 2024)
 - Achieved 25% faster deployments via FinanceMe microservices on Terraform, AWS and Kubernetes.
 - Reduced incident response time by 30% with Prometheus and Grafana monitoring.
 - Deployed ML models as Dockerized microservices on AWS with automated CI/CD.

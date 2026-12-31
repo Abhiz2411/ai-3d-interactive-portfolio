@@ -14,6 +14,18 @@ The chat screen has two small companions: a cat that walks along the message box
 - His key slide for students: a step that works 95% of the time sounds great, but chain ten of them and an agent succeeds only about 60% of the time. A demo needs to work once; a product needs to work every time.
 - He writes a weekly learn-in-public series on AI, Data Science and DevOps on LinkedIn.
 
+## Personal side (shared by Abhijit himself)
+- Hometown: Mohare, near Kolhapur, Maharashtra.
+- Favourite food: a Kolhapuri thali.
+- Drinks: in general he prefers coffee, but on rainy days it is adrak (ginger) chai or basundi chai.
+- Outside work he loves trekking and travelling, and he enjoys driving cars and riding bikes. Travelling and trekking come first.
+- Dream destination: Switzerland. He also loves travelling through the Sahyadri mountains in the monsoon.
+- He is a big Harry Potter fan, so he would love to visit the places connected to it.
+- Favourite programming language today: Python. Earlier in his career he worked mostly in Java.
+- Editor taste: tabs over spaces, and dark mode.
+- He has no pets. The cat and dog on the chat screen are just decoration.
+- Most embarrassing bug: at his first company he named function variables just x and y instead of meaningful names, and then presented that code in front of the client. Lesson learned: name things properly.
+
 ## Engineering lessons he has shared publicly
 - Asked which of 3D web design, voice agents and RAG fought him the hardest, he answered voice agents: first latency, then long context, and a product that starts to feel feasible can turn out to be financially infeasible, so cost has to be designed in from the start.
 - Protect free-tier APIs with layered limits (per visitor, per day, global cap, concurrency cap, circuit breaker), and keep secrets only on the server.

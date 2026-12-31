@@ -1,13 +1,13 @@
 {
- "fetched_at": "2026-11-18",
+ "fetched_at": "2026-12-31",
  "profile": {
   "name": "Abhijit Lalasaheb Zende",
-  "bio": "👨‍💻 CS Engineer | 1.5+ yrs in Dev, DevOps,DB Mgmt | Deployed & automated workflows | 🌍Collab'd w/ foreign clients |Analytical, Team player, Results driven 🚀",
+  "bio": "👨‍💻 Lead AI Engineer | GenAI · Agentic AI · DevOps",
   "location": "Kolhapur",
-  "followers": 82,
+  "followers": 84,
   "public_repos": 86,
   "created_at": "2020-06-04",
-  "total_stars_own_repos": 379,
+  "total_stars_own_repos": 385,
   "url": "https://github.com/Abhiz2411"
  },
  "repos": [
@@ -15,7 +15,7 @@
    "name": "3D-interactive-portfolio",
    "description": "A visually stunning personal portfolio website showcasing my skills, projects, and personality with 3D animations, smooth interactions, and a cosmic theme. Built using Next.js, Tailwind CSS, GSAP, and more!",
    "language": "TypeScript",
-   "stars": 322,
+   "stars": 327,
    "forks": 67,
    "topics": [
     "3d-portfolio",
@@ -41,8 +41,8 @@
    ],
    "homepage": "https://www.abhijitzende.com/",
    "url": "https://github.com/Abhiz2411/3D-interactive-portfolio",
-   "pushed_at": "2026-02-10",
-   "readme": "🚀 My Portfolio Website Welcome to the repository for my personal portfolio website! 🎉 This project is a culmination of creativity, technology, and my dedication to showcasing my skills, projects, and personality in a visually stunning and interactive manner. Live preview: https://www.abhijitzende.com/ https://github.com/Abhiz2411/3D-interactive-portfolio/blob/main/preview video.mp4 This project is inspired by the amazing work of Naresh Khatri. His innovative approach to web design and attention to detail has been a huge influence. Thank you, Naresh! 🙏 🔥 Features Here are the key highlights of my portfolio: 🎹 3D Interactive Animations - Features a custom-made interactive keyboard built with Spline . - Each keycap represents a skill and reveals titles and descriptions on hover for an immersive experience. - Smooth, responsive 3D interactions that captivate visitors. ✨ Slick Interactions & Animations - Powered by GSAP and Framer Motion , delivering buttery-smooth animations on scroll, hover, and element reveals. - Creative motion designs that enhance storytelling and keep users engaged. 🌌 Space-Themed Design - Particles floating on a dark, cosmic background simulate an outer-space vibe. - Adds a unique and futuristic look to the portfolio. 📱 Responsive Design - Fully responsive layout ensures the website looks and functions beautifully on all devices. - Optimized for both desktop and mobile experiences. 🧠 Innovative Web Design - Combines cutting-edge technology with an intuitive user experience. - Creative use of animations and visuals to push the boundaries of modern web design. 🛠️ Tech Stack The portfolio website is built using the following tools and technologies: - Frontend: Next.js, React, Tailwind CSS, Shadcn, Aceternity UI - Animations: GSAP, Framer Motion,"
+   "pushed_at": "2026-12-31",
+   "readme": "🆕 New version: AI 3D Interactive Portfolio, now with an AI RAG chatbot. Live at abhijitzende.com 🚀 My Portfolio Website Welcome to the repository for my personal portfolio website! 🎉 This project is a culmination of creativity, technology, and my dedication to showcasing my skills, projects, and personality in a visually stunning and interactive manner. Live preview: https://www.abhijitzende.com/ https://github.com/Abhiz2411/3D-interactive-portfolio/blob/main/preview video.mp4 🔥 Features Here are the key highlights of my portfolio: 🎹 3D Interactive Animations - Features a custom-made interactive keyboard built with Spline . - Each keycap represents a skill and reveals titles and descriptions on hover for an immersive experience. - Smooth, responsive 3D interactions that captivate visitors. ✨ Slick Interactions & Animations - Powered by GSAP and Framer Motion , delivering buttery-smooth animations on scroll, hover, and element reveals. - Creative motion designs that enhance storytelling and keep users engaged. 🌌 Space-Themed Design - Particles floating on a dark, cosmic background simulate an outer-space vibe. - Adds a unique and futuristic look to the portfolio. 📱 Responsive Design - Fully responsive layout ensures the website looks and functions beautifully on all devices. - Optimized for both desktop and mobile experiences. 🧠 Innovative Web Design - Combines cutting-edge technology with an intuitive user experience. - Creative use of animations and visuals to push the boundaries of modern web design. 🛠️ Tech Stack The portfolio website is built using the following tools and technologies: - Frontend: Next.js, React, Tailwind CSS, Shadcn, Aceternity UI - Animations: GSAP, Framer Motion, Spline Runtime - Other Tools: Resend, Socket.io, Zod 🌟 Getting Started 1. "
   },
   {
    "name": "Web-Technology",
@@ -188,6 +188,39 @@
    "readme": "🚗 Smart Parking Assistant 🚗 Overview Smart Parking Assistant is an IoT-based project that uses Arduino and multiple IR sensors to detect available parking spots and provide real-time recommendations to drivers. This system aims to optimize parking space utilization and reduce the time spent searching for parking spots. Project working photo/video 📷: https://youtube.com/shorts/WhS6OFOso 8?feature=share Features 🌟 - 📡 Real-time monitoring of up to 10 parking spots - 🖥️ User-friendly GUI for easy visualization of parking spot availability - 🤖 Intelligent recommendation system for optimal parking spot selection - 🔌 Arduino-based sensor network for reliable detection - 🔧 Customizable and expandable for various parking lot sizes Hardware Requirements 🛠️ - Arduino Uno - 10 IR sensors - Jumper wires approximately 2 sets of each Male-to-Male, Male-to-Female and Female-to-Female - 1 Themisto TH-B830 Breadboards (or equivalent) - USB cable for Arduino connection Software Requirements 💻 - Arduino IDE - Python 3.x - Required Python libraries: - pyserial - tkinter - Pillow - pyinstaller Hardware/Electrical connection: - Basics of arduino uno: [https://www.youtube.com/watch?v=1ENiVwk8idM] - Hardware usage of arduino uno: [https://youtu.be/bniUECtJkeU?si=gJBngS4IPTkPIYHg] - How to use breadboard: [https://youtu.be/xXvGHVFpq7c?si=Mbgbi09CIosm5x7H] - How to connect arduino uno to breadboard: [https://youtu.be/Ia7gkgSor78?si=nyLcDcYufpISQPkN] - How to connect IR sensors to arduino uno/breadboard: [https://youtu.be/OMZacCLRt9A?si=FCeArz40iKxr-suy] Installation 📝 1. A. Clone the repository: B. Change current working directory: 2. Set up the Arduino: - Open the Arduino IDE - Load the arduino sketch.ino file - Upload the sketch to your Arduino Uno 3. Install required Python librar"
   },
   {
+   "name": "ai-3d-interactive-portfolio",
+   "description": "3D interactive developer portfolio website built with React, Vite, Three.js, Spline, GSAP and Framer Motion: scrollytelling hero, 3D skills keyboard, space theme, and a rate-limited RAG AI chatbot powered by Google Gemini.",
+   "language": "JavaScript",
+   "stars": 1,
+   "forks": 0,
+   "topics": [
+    "3d-portfolio",
+    "ai-engineer",
+    "developer-portfolio",
+    "framer-motion",
+    "gemini",
+    "gsap",
+    "javascript",
+    "personal-website",
+    "portfolio",
+    "portfolio-website",
+    "rag",
+    "rag-chatbot",
+    "react",
+    "react-three-fiber",
+    "spline",
+    "tailwindcss",
+    "threejs",
+    "vite",
+    "webgl",
+    "website-animation"
+   ],
+   "homepage": "https://abhijitzende.com",
+   "url": "https://github.com/Abhiz2411/ai-3d-interactive-portfolio",
+   "pushed_at": "2026-12-31",
+   "readme": "🚀 3D Interactive Portfolio Website with an AI RAG Chatbot A 3D developer portfolio built with React, Vite, Three.js, Spline, GSAP, Framer Motion and Tailwind CSS . It has a scrollytelling hero, an interactive 3D skills keyboard, a space theme, and my own AI assistant : a rate-limited RAG chatbot powered by Google Gemini that answers questions about my work and cites its sources. 🌐 Live website: abhijitzende.com 🤖 Chat with my AI assistant: aichat.abhijitzende.com ⭐ If you like it, please star the repo. It helps other developers find it. ▶️ Watch the tour as a video (MP4) 📑 Contents Features · AI chatbot · Tech stack · Getting started · Make it yours · Deployment · FAQ 🔥 Features 🎬 Scrollytelling hero - A cinematic portrait sequence that plays as you scroll, with separate frames for desktop and mobile - A custom preloader that you can skip 🎹 Interactive 3D skills keyboard - A Spline keyboard where each keycap is a skill - Hover or press a key to see the skill's title and description 🌌 Space-themed 3D design - Animated star field and a 3D Earth built with Three.js and React Three Fiber - Heavy WebGL scenes unmount when off screen, which keeps mobile browsers stable ✨ Animations and micro-interactions - GSAP and Framer Motion scroll, hover and reveal animations - Elastic cursor, magnetic buttons, tilt cards, sound effects and hidden easter eggs 💼 Portfolio sections - Testimonials, overview, an achievements timeline, project cards with detail pop-ups, skills and a contact form ( EmailJS ) 🔍 SEO and performance - Open Graph image, meta tags, sitemap.xml , robots.txt , web manifest and a themed 404 page - Below-the-fold sections are code-split and lazy loaded, and fonts are self-hosted 🤖 AI RAG chatbot A retrieval-augmented generation (RAG) assistant that runs on t"
+  },
+  {
    "name": "ml-benchmark-app",
    "description": "Shatter the predictive modeling bottleneck with ml-benchmark-app. This universal intelligence engine automates parallel training across 6 elite ML algorithms on any raw CSV, delivering real-time, side-by-side comparative diagnostics in the browser",
    "language": "Python",
@@ -210,6 +243,18 @@
    "url": "https://github.com/Abhiz2411/game-theory-simulation",
    "pushed_at": "2026-01-09",
    "readme": "Iterated Prisoner's Dilemma Simulator A comprehensive Next.js application that simulates tournaments and evolutionary dynamics of the Iterated Prisoner's Dilemma, a classic game theory scenario. Features Three Simulation Modes 1. Head-to-Head (1v1 Duel) - Select any two strategies to compete - Adjust number of rounds (10-200) - View detailed round-by-round history - See visual representation with emojis (🟩 = Cooperate, 🟥 = Defect) 2. Tournament (Round Robin) - All strategies compete against each other - Each strategy plays every other strategy (including itself) - Leaderboard sorted by total score - Customizable rounds per match (50-500) 3. Evolutionary Simulation - Population-based natural selection model - Each generation: tournament → elimination → reproduction - Real-time area chart visualization - Adjustable simulation speed - Watch strategies rise and fall over time Strategy Library All strategies are implemented according to game theory literature: - Always Cooperate : Always plays C - Always Defect : Always plays D - Random : 50/50 chance of C or D - Tit For Tat : Starts with C, then copies opponent's last move - Friedman (Grudger) : Cooperates until opponent defects, then defects forever - Joss (Sneaky Tit For Tat) : Like Tit For Tat, but 10% chance to randomly defect - Tit For Two Tats : Only defects if opponent defected in both of the last two rounds - Detective : Plays [C, D, C, C], then: - If opponent ever defected → acts like Tit For Tat - If opponent never defected → acts like Always Defect (exploits the \"sucker\") Payoff Matrix Tech Stack - Framework : Next.js 14+ (App Router) - Language : TypeScript - Styling : Tailwind CSS - UI Components : shadcn/ui (Radix UI primitives) - Charts : Recharts - Icons : Lucide React Project Structure Getting Started Ins"
+  },
+  {
+   "name": "energy-demand-solar-forecasting",
+   "description": "Time Series Analysis project on forecasting Italy’s 2016 electricity demand and solar power generation using ARIMA, SARIMA, and Prophet models",
+   "language": "Jupyter Notebook",
+   "stars": 1,
+   "forks": 0,
+   "topics": [],
+   "homepage": "",
+   "url": "https://github.com/Abhiz2411/energy-demand-solar-forecasting",
+   "pushed_at": "2025-09-29",
+   "readme": "Energy Demand & Solar Power Forecasting (Italy, 2016) 📌 Project Overview This project applies Time Series Analysis (TSA) techniques to forecast electricity demand and solar power generation in Italy for the year 2016. With the global push toward renewable energy, accurate forecasting of demand and generation is crucial for grid stability, energy trading, and sustainable planning . This project was developed as part of the Time Series Analysis course. --- 📂 Repository Structure --- 🗂 Dataset - Source : Hourly records of Italian electricity demand and solar generation (2016). - Features : - utc timestamp → Time in UTC - IT load new → Energy demand (MW) - IT solar generation → Solar power generation (MW) --- ⚙️ Methodology The analysis and forecasting pipeline included the following steps: 1. Data Preprocessing - Handling missing values & outliers - Normalization & formatting of time indices 2. Exploratory Data Analysis (EDA) - Seasonal patterns (daily/weekly/yearly) - Correlation between demand and solar generation 3. Time Series Decomposition - Trend, Seasonality, Residuals 4. Stationarity Tests - Augmented Dickey-Fuller (ADF) test - Differencing to achieve stationarity 5. Modeling & Forecasting - Classical TSA models: ARIMA, SARIMA, Holt-Winters - Modern models: Facebook Prophet - Evaluation using RMSE, MAPE, MAE 6. Visualization - Forecast plots with confidence intervals - Comparison of model performances --- 📊 Results & Insights - Electricity demand shows clear seasonal and daily patterns . - Solar generation is highly diurnal and peaks around midday. - SARIMA captured seasonality well, while Prophet provided flexible long-term trends. - Forecasts can help energy providers plan load balancing and optimize renewable integration . --- 🚀 How to Run 1. Clone the repo"
   },
   {
    "name": "FinChat",
@@ -368,18 +413,6 @@
    "readme": ""
   },
   {
-   "name": "ai-3d-interactive-portfolio",
-   "description": "",
-   "language": "JavaScript",
-   "stars": 1,
-   "forks": 0,
-   "topics": [],
-   "homepage": "",
-   "url": "https://github.com/Abhiz2411/ai-3d-interactive-portfolio",
-   "pushed_at": "2026-11-17",
-   "readme": "🚀 3D Portfolio Website Welcome to my immersive 3D portfolio website! This project showcases my skills, projects, and creativity through stunning 3D animations, interactive elements, and smooth motion design. Experience a cosmic journey through space-themed design with cutting-edge web technologies. ✨ Features 🎮 Interactive 3D Elements - Custom 3D Keyboard : Interactive Spline-powered keyboard with skills as keycaps that reveal titles and descriptions on hover - 3D Models : Desktop PC, Earth, and other 3D assets using Three.js and React Three Fiber - Particle Systems : Dynamic star field background creating an immersive space environment - Elastic Cursor : Custom cursor with physics-based animations for enhanced interactivity 🎨 Visual & Animation - Smooth Animations : Powered by GSAP and Framer Motion for fluid scroll animations, hover effects, and element reveals - Space Theme : Dark cosmic background with particle effects and stellar animations - Preloader : Engaging loading screen with custom animations - Easter Eggs : Hidden interactive elements for curious visitors 📱 Responsive Design - Mobile-First : Fully responsive across all devices and screen sizes - Touch Optimized : Smooth interactions on touch devices - Performance Optimized : Optimized 3D rendering and animations 🎯 Sections - Hero : Eye-catching introduction with 3D elements - About : Personal story and background - Skills : Interactive 3D keyboard showcasing technical skills - Projects : Portfolio of work with 3D project cards - Achievements : Timeline of accomplishments and certifications - Contact : Interactive contact form with 3D elements 🛠️ Tech Stack Frontend & Framework - React 18 - Modern React with hooks and functional components - Vite - Lightning-fast build tool and development server - Re"
-  },
-  {
    "name": "CalcCraft-The-Engineering-Calculator",
    "description": "",
    "language": "Java",
@@ -485,18 +518,6 @@
    "homepage": "",
    "url": "https://github.com/Abhiz2411/learn-fastapi-with-abhi",
    "pushed_at": "2026-01-27",
-   "readme": ""
-  },
-  {
-   "name": "energy-demand-solar-forecasting",
-   "description": "Time Series Analysis project on forecasting Italy’s 2016 electricity demand and solar power generation using ARIMA, SARIMA, and Prophet models",
-   "language": "Jupyter Notebook",
-   "stars": 0,
-   "forks": 0,
-   "topics": [],
-   "homepage": "",
-   "url": "https://github.com/Abhiz2411/energy-demand-solar-forecasting",
-   "pushed_at": "2025-09-29",
    "readme": ""
   },
   {
